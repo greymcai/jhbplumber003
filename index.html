@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jozi Local Plumbers | Trusted Plumbing Services in Johannesburg</title>
+    <meta name="description" content="Family-owned plumbing service in Johannesburg. Affordable repairs, geyser servicing, and drain cleaning for homes and small businesses.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a6f8c',
+                        secondary: '#2a9d8f',
+                        accent: '#e9c46a',
+                        dark: '#264653',
+                        light: '#f8f9fa'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+        .before-after-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .before-after-slider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            overflow: hidden;
+            border-right: 4px solid white;
+        }
+        .slider-handle {
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: ew-resize;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            padding-top: 56.25%;
+        }
+        .map-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .floating-whatsapp {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Jozi Local Plumbers",
+        "image": "https://joziplumbers.co.za/images/logo.jpg",
+        "@id": "https://joziplumbers.co.za",
+        "url": "https://joziplumbers.co.za",
+        "telephone": "+27123456789",
+        "priceRange": "$$",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "123 Plumbing Street",
+            "addressLocality": "Johannesburg",
+            "addressRegion": "Gauteng",
+            "postalCode": "2000",
+            "addressCountry": "ZA"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "-26.2041",
+            "longitude": "28.0473"
+        },
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday"
+            ],
+            "opens": "08:00",
+            "closes": "17:00"
+        },
+        "sameAs": [
+            "https://www.facebook.com/joziplumbers",
+            "https://www.instagram.com/joziplumbers"
+        ]
+    }
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- WhatsApp Floating Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/27123456789?text=Hi%20Jozi%20Local%20Plumbers,%20I%20need%20help%20with..." 
+           class="floating-whatsapp bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl shadow-lg hover:bg-green-600 transition-colors duration-300">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">
+                    JLP
+                </div>
+                <h1 class="text-xl font-bold text-primary">Jozi Local Plumbers</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-6">
+                <a href="#services" class="text-dark hover:text-secondary font-medium">Services</a>
+                <a href="#about" class="text-dark hover:text-secondary font-medium">Why Choose Us</a>
+                <a href="#testimonials" class="text-dark hover:text-secondary font-medium">Testimonials</a>
+                <a href="#gallery" class="text-dark hover:text-secondary font-medium">Gallery</a>
+                <a href="#contact" class="text-dark hover:text-secondary font-medium">Contact</a>
+            </nav>
+            
+            <div class="hidden md:block">
+                <a href="tel:+27123456789" class="bg-secondary text-white px-4 py-2 rounded-full font-medium hover:bg-primary transition-colors duration-300 flex items-center">
+                    <i class="fas fa-phone-alt mr-2"></i> Call Now
+                </a>
+            </div>
+            
+            <button class="md:hidden text-dark text-2xl" id="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white w-full py-4 px-4 shadow-lg" id="mobile-menu">
+            <div class="flex flex-col space-y-4">
+                <a href="#services" class="text-dark hover:text-secondary font-medium">Services</a>
+                <a href="#about" class="text-dark hover:text-secondary font-medium">Why Choose Us</a>
+                <a href="#testimonials" class="text-dark hover:text-secondary font-medium">Testimonials</a>
+                <a href="#gallery" class="text-dark hover:text-secondary font-medium">Gallery</a>
+                <a href="#contact" class="text-dark hover:text-secondary font-medium">Contact</a>
+                <a href="tel:+27123456789" class="bg-secondary text-white px-4 py-2 rounded-full font-medium hover:bg-primary transition-colors duration-300 text-center">
+                    <i class="fas fa-phone-alt mr-2"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Your Trusted Local Plumbers in Johannesburg</h2>
+                <p class="text-xl mb-6">Family-owned plumbing service providing reliable, affordable solutions for homes and small businesses across Jozi.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#quote" class="bg-accent text-dark px-6 py-3 rounded-full font-bold hover:bg-white transition-colors duration-300 text-center">
+                        Get Your Free Local Quote
+                    </a>
+                    <a href="https://wa.me/27123456789?text=Hi%20Jozi%20Local%20Plumbers,%20I%20need%20help%20with..." class="bg-white text-primary px-6 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2 text-xl"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                <div class="mt-8 flex items-center">
+                    <div class="flex -space-x-2">
+                        <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="Happy customer">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="Happy customer">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="Happy customer">
+                    </div>
+                    <div class="ml-4">
+                        <div class="flex items-center">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="ml-2 font-medium">4.9 (128 reviews)</span>
+                        </div>
+                        <p class="text-sm">Trusted by Jozi families since 2010</p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1600882572358-12b9dc0d702c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" 
+                     alt="Friendly plumber helping a family" 
+                     class="rounded-lg shadow-xl w-full max-w-md">
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="bg-white py-6 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center items-center gap-6 md:gap-12">
+                <div class="flex items-center">
+                    <i class="fas fa-shield-alt text-secondary text-3xl mr-3"></i>
+                    <span class="font-medium">Licensed & Insured</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-clock text-primary text-3xl mr-3"></i>
+                    <span class="font-medium">Same-Day Service</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-rand-sign text-accent text-3xl mr-3"></i>
+                    <span class="font-medium">Upfront Pricing</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-home text-secondary text-3xl mr-3"></i>
+                    <span class="font-medium">Family-Owned</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Our Plumbing Services</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">We provide comprehensive plumbing solutions for homes and small businesses across Johannesburg.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1622372738946-62e7b64da338?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Plumber fixing a pipe" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-3">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">Emergency Repairs</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">24/7 emergency plumbing services for burst pipes, leaks, and other urgent issues that can't wait.</p>
+                        <ul class="space-y-2 mb-4">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Burst pipe repairs</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Leak detection & fixing</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Toilet & faucet repairs</span>
+                            </li>
+                        </ul>
+                        <a href="#quote" class="text-primary font-medium hover:text-secondary inline-flex items-center">
+                            Get a quote <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600566752227-8a3b4dcef0c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Geyser installation" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-3">
+                                <i class="fas fa-fire-alt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">Geyser Services</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Expert geyser installation, repairs, and maintenance to keep your hot water flowing reliably.</p>
+                        <ul class="space-y-2 mb-4">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Geyser installation & replacement</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Element & thermostat repairs</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Annual maintenance plans</span>
+                            </li>
+                        </ul>
+                        <a href="#quote" class="text-primary font-medium hover:text-secondary inline-flex items-center">
+                            Get a quote <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1622372738946-62e7b64da338?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Drain cleaning" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-3">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">Drain Cleaning</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Professional drain cleaning and unblocking services to keep your water flowing smoothly.</p>
+                        <ul class="space-y-2 mb-4">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Blocked drain clearing</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>High-pressure jetting</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Preventative maintenance</span>
+                            </li>
+                        </ul>
+                        <a href="#quote" class="text-primary font-medium hover:text-secondary inline-flex items-center">
+                            Get a quote <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="https://images.unsplash.com/photo-1605152276897-4f618f831968?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                         alt="Friendly plumber at work" 
+                         class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-dark mb-6">Why Choose Jozi Local Plumbers</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-home text-xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-2">Family-Owned & Operated</h3>
+                                <p class="text-gray-600">We're not a big corporation - just a local family business serving our community with pride since 2010.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-award text-xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-2">Licensed & Experienced</h3>
+                                <p class="text-gray-600">All our plumbers are fully licensed with 10+ years experience. We stay updated with the latest techniques.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-rand-sign text-xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-2">Fair & Transparent Pricing</h3>
+                                <p class="text-gray-600">No hidden fees or surprise charges. We provide upfront quotes and stand by our pricing.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-2">Reliable & On Time</h3>
+                                <p class="text-gray-600">We respect your time. Our plumbers arrive when promised and work efficiently to solve your problem.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <a href="#quote" class="bg-primary text-white px-6 py-3 rounded-full font-bold hover:bg-secondary transition-colors duration-300 inline-flex items-center">
+                            Get Your Free Quote <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">What Our Neighbours Say</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Don't just take our word for it - hear from families and businesses we've helped across Johannesburg.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah M." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">Sarah M.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"When our geyser burst on a Sunday evening, Jozi Local Plumbers had someone at our house within an hour. They were professional, fixed the issue quickly, and the price was very reasonable. We'll never call anyone else!"</p>
+                    <div class="text-sm text-gray-500">Fourways, Johannesburg</div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="David K." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">David K.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"I run a small cafe in Rosebank and had persistent drain issues. These guys not only fixed the immediate problem but identified the root cause and prevented future blockages. Their business rates are very competitive too."</p>
+                    <div class="text-sm text-gray-500">Rosebank, Johannesburg</div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Thandi N." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">Thandi N.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"As a single mom, I appreciate how Jozi Local Plumbers explain everything clearly and don't try to upsell unnecessary services. They fixed my leaking tap quickly and even showed me how to prevent future leaks. Highly recommend!"</p>
+                    <div class="text-sm text-gray-500">Soweto, Johannesburg</div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="https://www.google.com/search?q=Jozi+Local+Plumbers+reviews" 
+                   class="inline-flex items-center text-primary font-bold hover:text-secondary">
+                    Read more reviews <i class="fas fa-external-link-alt ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Gallery -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Our Work in Action</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">See the difference our expert plumbing services can make for your home or business.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Gallery Item 1 -->
+                <div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Blocked Drain Clearing</h3>
+                    <div class="before-after-container relative h-64 md:h-80 rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1622372738946-62e7b64da338?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="After drain cleaning" 
+                             class="w-full h-full object-cover">
+                        <div class="before-after-slider">
+                            <img src="https://images.unsplash.com/photo-1600566752227-8a3b4dcef0c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                 alt="Before drain cleaning" 
+                                 class="w-full h-full object-cover">
+                            <div class="slider-handle">
+                                <i class="fas fa-arrows-alt-h text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Geyser Installation</h3>
+                    <div class="before-after-container relative h-64 md:h-80 rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1605152276897-4f618f831968?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="After geyser installation" 
+                             class="w-full h-full object-cover">
+                        <div class="before-after-slider">
+                            <img src="https://images.unsplash.com/photo-1600566752227-8a3b4dcef0c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                 alt="Before geyser installation" 
+                                 class="w-full h-full object-cover">
+                            <div class="slider-handle">
+                                <i class="fas fa-arrows-alt-h text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Area Map -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Our Johannesburg Service Area</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">We proudly serve these suburbs and surrounding areas.</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="map-container">
+                    <iframe class="map-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d229191.6270127677!2d27.908143399999997!3d-26.171504399999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e950c68f0406a19%3A0x46eafd5599873b0!2sJohannesburg!5e0!3m2!1sen!2sza!4v1689762000000!5m2!1sen!2sza" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                
+                <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span>Sandton</span>
+                        </div>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span>Randburg</span>
+                        </div>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span>Fourways</span>
+                        </div>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span>Rosebank</span>
+                        </div>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span>Midrand</span>
+                        </div>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span>Soweto</span>
+                        </div>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span>Roodepoort</span>
+                        </div>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span>And more...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <p class="text-gray-600 mb-4">Not sure if we service your area?</p>
+                    <a href="tel:+27123456789" class="bg-primary text-white px-6 py-3 rounded-full font-bold hover:bg-secondary transition-colors duration-300 inline-flex items-center">
+                        <i class="fas fa-phone-alt mr-2"></i> Call to Confirm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Quote Form -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl font-bold text-dark mb-6">Contact Your Local Plumbers</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dark mb-1">Call Us</h3>
+                                <a href="tel:+27123456789" class="text-gray-600 hover:text-primary">+27 12 345 6789</a>
+                                <p class="text-sm text-gray-500">Available 24/7 for emergencies</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-4">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dark mb-1">WhatsApp</h3>
+                                <a href="https://wa.me/27123456789?text=Hi%20Jozi%20Local%20Plumbers,%20I%20need%20help%20with..." class="text-gray-600 hover:text-primary">Chat instantly</a>
+                                <p class="text-sm text-gray-500">Fast response during business hours</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dark mb-1">Email</h3>
+                                <a href="mailto:hello@joziplumbers.co.za" class="text-gray-600 hover:text-primary">hello@joziplumbers.co.za</a>
+                                <p class="text-sm text-gray-500">Response within 1 business day</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dark mb-1">Location</h3>
+                                <p class="text-gray-600">123 Plumbing Street<br>Johannesburg, 2000</p>
+                                <p class="text-sm text-gray-500">By appointment only</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-xl font-bold text-dark mb-4">Business Hours</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Monday - Friday</span>
+                                <span class="font-medium">8:00 AM - 5:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Saturday</span>
+                                <span class="font-medium">9:00 AM - 1:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Sunday</span>
+                                <span class="font-medium">Emergency only</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2" id="quote">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                        <h2 class="text-2xl font-bold text-dark mb-6">Get Your Free Local Quote</h2>
+                        <p class="text-gray-600 mb-6">Fill out this form and we'll WhatsApp you with a free, no-obligation quote within 1 hour during business hours.</p>
+                        
+                        <form action="https://formsubmit.co/hello@joziplumbers.co.za" method="POST" class="space-y-4">
+                            <input type="hidden" name="_subject" value="New Quote Request from Jozi Local Plumbers Website">
+                            <input type="hidden" name="_next" value="https://joziplumbers.co.za/thank-you.html">
+                            <input type="hidden" name="_template" value="table">
+                            
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">WhatsApp Number</label>
+                                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="+27">
+                            </div>
+                            
+                            <div>
+                                <label for="suburb" class="block text-gray-700 font-medium mb-2">Your Suburb</label>
+                                <input type="text" id="suburb" name="suburb" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="E.g. Sandton, Randburg">
+                            </div>
+                            
+                            <div>
+                                <label for="service" class="block text-gray-700 font-medium mb-2">Service Needed</label>
+                                <select id="service" name="service" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                                    <option value="">Select a service</option>
+                                    <option value="Emergency Repairs">Emergency Repairs</option>
+                                    <option value="Geyser Services">Geyser Services</option>
+                                    <option value="Drain Cleaning">Drain Cleaning</option>
+                                    <option value="General Plumbing">General Plumbing</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Details (Optional)</label>
+                                <textarea id="message" name="message" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Describe your plumbing issue"></textarea>
+                            </div>
+                            
+                            <div class="pt-2">
+                                <button type="submit" class="w-full bg-primary text-white px-6 py-3 rounded-full font-bold hover:bg-secondary transition-colors duration-300">
+                                    Get My Free Quote
+                                </button>
+                            </div>
+                            
+                            <p class="text-sm text-gray-500">We respect your privacy. Your information will not be shared.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">
+                            JLP
+                        </div>
+                        <h3 class="text-xl font-bold">Jozi Local Plumbers</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">Family-owned plumbing service serving Johannesburg since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Emergency Repairs</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Geyser Services</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Drain Cleaning</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">General Plumbing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Preventative Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Areas We Serve</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Sandton</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Randburg</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Fourways</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Rosebank</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Midrand</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Soweto</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2 text-primary"></i>
+                            <a href="tel:+27123456789" class="hover:text-white">+27 12 345 6789</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fab fa-whatsapp mr-2 text-primary"></i>
+                            <a href="https://wa.me/27123456789" class="hover:text-white">WhatsApp Us</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-primary"></i>
+                            <a href="mailto:hello@joziplumbers.co.za" class="hover:text-white">hello@joziplumbers.co.za</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-primary"></i>
+                            <span>123 Plumbing St, Johannesburg</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400">© 2023 Jozi Local Plumbers. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Before/After slider functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const sliders = document.querySelectorAll('.before-after-container');
+            
+            sliders.forEach(slider => {
+                const sliderHandle = slider.querySelector('.slider-handle');
+                const beforeImage = slider.querySelector('.before-after-slider');
+                
+                let isDragging = false;
+                
+                sliderHandle.addEventListener('mousedown', function(e) {
+                    isDragging = true;
+                    e.preventDefault();
+                });
+                
+                document.addEventListener('mousemove', function(e) {
+                    if (!isDragging) return;
+                    
+                    const sliderRect = slider.getBoundingClientRect();
+                    let x = e.clientX - sliderRect.left;
+                    
+                    // Constrain within slider bounds
+                    x = Math.max(0, Math.min(x, sliderRect.width));
+                    
+                    const percentage = (x / sliderRect.width) * 100;
+                    beforeImage.style.width = percentage + '%';
+                    sliderHandle.style.left = 'calc(' + percentage + '% - 20px)';
+                });
+                
+                document.addEventListener('mouseup', function() {
+                    isDragging = false;
+                });
+                
+                // Touch support
+                sliderHandle.addEventListener('touchstart', function(e) {
+                    isDragging = true;
+                    e.preventDefault();
+                });
+                
+                document.addEventListener('touchmove', function(e) {
+                    if (!isDragging) return;
+                    
+                    const sliderRect = slider.getBoundingClientRect();
+                    let x = e.touches[0].clientX - sliderRect.left;
+                    
+                    // Constrain within slider bounds
+                    x = Math.max(0, Math.min(x, sliderRect.width));
+                    
+                    const percentage = (x / sliderRect.width) * 100;
+                    beforeImage.style.width = percentage + '%';
+                    sliderHandle.style.left = 'calc(' + percentage + '% - 20px)';
+                });
+                
+                document.addEventListener('touchend', function() {
+                    isDragging = false;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
